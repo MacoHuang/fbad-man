@@ -3,7 +3,7 @@
 給房仲的 Muse 讀的。使用者把這個檔案或它的網址給自己的 Muse，說「照這份檔案安裝」，AI 就照以下順序做，不要跳步。所有細節規則只寫在下面內嵌的 SKILL.md，照它執行，不要自行增減流程。
 
 1. **第一步先建立或沿用「🕸️廣告發射台💥」聊天室**，安裝、設定與之後所有廣告動作都在那個聊天室進行；原對話只通知使用者切換過去。
-2. 在該聊天室把下面兩個檔案原封不動寫入 `~/workspace/custom-skills/facebook_real_estate_ad_posting/`，寫完用 `muse.skill_search` 搜尋 `facebook_real_estate_ad_posting` 確認找得到，才回報安裝完成。
+2. 在該聊天室先向使用者說明這個 skill 的功用（說明文字寫在內嵌 SKILL.md 的安裝步驟），再把下面兩個檔案原封不動寫入 `~/workspace/custom-skills/facebook_real_estate_ad_posting/`，寫完用 `muse.skill_search` 搜尋 `facebook_real_estate_ad_posting` 確認找得到，才回報安裝完成。
 3. 接著檢查 Facebook 連接器是否已連結，並詢問是否設定常用資料（可跳過）。不要帶入傳送者的帳號、粉專、社團或聯絡資料，這份檔案裡也沒有那些資料。
 
 ## skill.yaml 內容
@@ -28,6 +28,7 @@ include_in_prompt: true
 1. **先建立專屬聊天室**：用 `chat.list` 檢查是否已有名為「🕸️廣告發射台💥」的副聊天室；有就沿用，沒有就用 `chat.create` 建立（context_mode 用 fresh）。建立失敗就停下來回報原因，不假裝成功，也不改在原對話繼續安裝。
 2. **後續動作全部移到該聊天室**：用 `chat.send_message` 把安裝與設定工作交給「🕸️廣告發射台💥」，附上安裝檔內容或位置；無法附上時，在該聊天室請使用者再貼一次安裝檔或網址。原對話只回報聊天室已建立或沿用、請使用者切換過去，不在原對話重複執行安裝或廣告流程。
 3. **在專屬聊天室內完成安裝**：
+   - **第一件事先說明功用**：進聊天室後、寫入任何檔案之前，先向使用者發這段說明（可依他的稱呼微調，但內容不增減）：「這是房仲 Facebook 廣告發文 skill。之後你上傳物件照片和物件資料表，我會自己讀資料、寫廣告文案，交給你審核；你選傳統圖文或圖卡，再選全發／動態＋粉專／社團＋Marketplace 發布。樓層、屋齡和內部資料不會公開，發布前一定先給你看最終預覽，Facebook 的核准卡也要你親自點。現在先完成安裝和 Facebook 連結檢查。」說明完直接接續安裝，不等使用者回覆；使用者表示不要安裝或先停下時，立刻停止，不寫入檔案。
    - 把安裝檔內嵌的 `skill.yaml` 與 `SKILL.md` 原封不動寫入 `~/workspace/custom-skills/facebook_real_estate_ad_posting/`；已有舊版時先告知使用者將覆蓋更新，取得同意再寫入。
    - 寫入後用 `muse.skill_search` 搜尋 `facebook_real_estate_ad_posting`，確認找得到才算安裝成功；找不到就回報失敗與已寫入的檔案位置，不宣稱完成。
    - 檢查 Facebook 連接器（facebook_cli）是否已連結：未連結時給連接入口並停在這一步，等使用者完成連結後再繼續；已連結時回報目前帳號，並列出使用者管理的粉專（若有），供之後選擇發布身分。
